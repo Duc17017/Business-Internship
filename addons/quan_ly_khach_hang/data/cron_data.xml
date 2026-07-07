@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Server action mở AI Dashboard -->
+        <record id="action_open_ai_dashboard" model="ir.actions.act_url">
+            <field name="name">AI Dashboard</field>
+            <field name="url">/qlkh/ai/dashboard</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

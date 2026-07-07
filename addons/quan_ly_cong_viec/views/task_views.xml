@@ -1,0 +1,158 @@
+<odoo>
+    <data>
+    <record id="view_cong_viec_task_tree" model="ir.ui.view">
+        <field name="name">cong_viec.task.tree</field>
+        <field name="model">cong_viec.task</field>
+        <field name="arch" type="xml">
+            <tree decoration-info="state=='new'"
+                  decoration-warning="state in ('doing','overdue')"
+                  decoration-danger="state=='overdue'"
+                  decoration-success="state=='done'"
+                  decoration-muted="state=='cancel'">
+                <field name="ma_cong_viec"/>
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="employee_id"/>
+                <field name="deadline"/>
+                <field name="so_ngay_con_lai"/>
+                <field name="priority" widget="priority"/>
+                <field name="state"/>
+                <field name="nguon_cong_viec"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_cong_viec_task_kanban" model="ir.ui.view">
+        <field name="name">cong_viec.task.kanban</field>
+        <field name="model">cong_viec.task</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="employee_id"/>
+                <field name="deadline"/>
+                <field name="priority"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_record_top">
+                                <strong><field name="ma_cong_viec"/></strong>
+                                <span class="float-right"><field name="priority" widget="priority"/></span>
+                            </div>
+                            <div class="o_kanban_record_body">
+                                <div><field name="name"/></div>
+                                <div><i class="fa fa-user"/> <field name="customer_id"/></div>
+                                <div><i class="fa fa-clock-o"/> Deadline: <field name="deadline"/></div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_cong_viec_task_form" model="ir.ui.view">
+        <field name="name">cong_viec.task.form</field>
+        <field name="model">cong_viec.task</field>
+        <field name="arch" type="xml">
+            <form string="Công việc">
+                <header>
+                    <button name="action_start" string="Bắt đầu" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'new')]}"/>
+                    <button name="action_done" string="Hoàn thành" type="object"
+                            class="btn-success"
+                            attrs="{'invisible': [('state', 'in', ['done', 'cancel', 'overdue'])]}"/>
+                    <button name="action_cancel" string="Hủy" type="object"
+                            class="btn-secondary"
+                            attrs="{'invisible': [('state', 'in', ['done', 'cancel'])]}"/>
+                    <button name="action_reset_to_new" string="Mở lại" type="object"
+                            class="btn-link"
+                            attrs="{'invisible': [('state', 'not in', ['done', 'cancel', 'overdue'])]}"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="new,doing,done"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="ma_cong_viec" readonly="1"/>
+                            <field name="name"/>
+                            <field name="customer_id"/>
+                            <field name="employee_id"
+                                   domain="[('trang_thai_lam_viec', 'in', ['dang_lam'])]"/>
+                        </group>
+                        <group>
+                            <field name="deadline"/>
+                            <field name="so_ngay_con_lai"/>
+                            <field name="ngay_hoan_thanh" readonly="1"/>
+                            <field name="priority" widget="priority"/>
+                            <field name="nguon_cong_viec" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" placeholder="Mô tả chi tiết..."/>
+                        <field name="result" placeholder="Kết quả sau khi xử lý..."/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cong_viec_task_search" model="ir.ui.view">
+        <field name="name">cong_viec.task.search</field>
+        <field name="model">cong_viec.task</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="ma_cong_viec"/>
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="employee_id"/>
+                <field name="deadline"/>
+                <filter string="Mới tạo" name="state_new" domain="[('state','=','new')]"/>
+                <filter string="Đang xử lý" name="state_doing" domain="[('state','=','doing')]"/>
+                <filter string="Hoàn thành" name="state_done" domain="[('state','=','done')]"/>
+                <filter string="Quá hạn" name="state_overdue" domain="[('state','=','overdue')]"/>
+                <filter string="Hủy" name="state_cancel" domain="[('state','=','cancel')]"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter string="Khách hàng" name="group_customer"
+                            context="{'group_by':'customer_id'}"/>
+                    <filter string="Nhân viên" name="group_employee"
+                            context="{'group_by':'employee_id'}"/>
+                    <filter string="Trạng thái" name="group_state"
+                            context="{'group_by':'state'}"/>
+                    <filter string="Mức ưu tiên" name="group_priority"
+                            context="{'group_by':'priority'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_cong_viec_task" model="ir.actions.act_window">
+        <field name="name">Công việc</field>
+        <field name="res_model">cong_viec.task</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="search_view_id" ref="view_cong_viec_task_search"/>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có công việc nào. Hãy tạo mới công việc cho khách hàng.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action riêng: Task quá hạn -->
+    <record id="action_cong_viec_task_overdue" model="ir.actions.act_window">
+        <field name="name">Công việc quá hạn</field>
+        <field name="res_model">cong_viec.task</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[('state','=','overdue')]</field>
+    </record>
+    </data>
+</odoo>

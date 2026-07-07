@@ -1,0 +1,19 @@
+<odoo>
+    <data>
+        <menuitem id="menu_cong_viec_root"
+                  name="QL Công việc"
+                  sequence="21"/>
+
+        <menuitem id="menu_cong_viec_task"
+                  name="Tất cả công việc"
+                  parent="menu_cong_viec_root"
+                  action="action_cong_viec_task"
+                  sequence="1"/>
+
+        <menuitem id="menu_cong_viec_task_overdue"
+                  name="Công việc quá hạn"
+                  parent="menu_cong_viec_root"
+                  action="action_cong_viec_task_overdue"
+                  sequence="2"/>
+    </data>
+</odoo>

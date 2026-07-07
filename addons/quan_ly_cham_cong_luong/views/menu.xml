@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <menuitem
+            id="menu_cham_cong_luong_root"
+            name="Chấm công &amp; Lương"
+            sequence="10"
+            web_icon="quan_ly_cham_cong_luong,static/description/icon.png"/>
+
+        <menuitem
+            id="menu_hr_luong_co_ban"
+            name="Lương cơ bản"
+            parent="menu_cham_cong_luong_root"
+            action="action_hr_luong_co_ban"
+            sequence="1"/>
+
+        <menuitem
+            id="menu_hr_cham_cong"
+            name="Chấm công"
+            parent="menu_cham_cong_luong_root"
+            action="action_hr_cham_cong"
+            sequence="2"/>
+
+        <menuitem
+            id="menu_hr_khen_thuong_ky_luat"
+            name="Khen thưởng &amp; Kỷ luật"
+            parent="menu_cham_cong_luong_root"
+            action="action_hr_khen_thuong_ky_luat"
+            sequence="3"/>
+
+        <menuitem
+            id="menu_hr_phieu_luong"
+            name="Phiếu lương tháng"
+            parent="menu_cham_cong_luong_root"
+            action="action_hr_phieu_luong"
+            sequence="4"/>
+
+        <!-- ============ Action: Chốt công tháng (Mức 2) ============ -->
+        <menuitem
+            id="menu_chot_cong_thang"
+            name="Chốt công tháng"
+            parent="menu_cham_cong_luong_root"
+            action="action_server_chot_cong_thang"
+            sequence="5"
+            groups="base.group_system"/>
+
+        <menuitem
+            id="menu_ai_dashboard"
+            name="AI Dashboard (Mức 3)"
+            parent="menu_cham_cong_luong_root"
+            action="action_open_ai_dashboard"
+            sequence="99"
+            groups="base.group_user"/>
+
+    </data>
+</odoo>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_hr_khen_thuong_ky_luat_form" model="ir.ui.view">
+            <field name="name">hr.khen.thuong.ky.luat.form</field>
+            <field name="model">hr_khen_thuong_ky_luat</field>
+            <field name="arch" type="xml">
+                <form string="Khen thưởng &amp; Kỷ luật">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="display_name" readonly="1"/></h1>
+                        </div>
+                        <group col="4" string="Thông tin quyết định">
+                            <field name="nhan_vien_id"/>
+                            <field name="loai_quyet_dinh" widget="radio"/>
+                            <field name="hinh_thuc"/>
+                            <field name="ngay_ap_dung"/>
+                        </group>
+                        <group col="4" string="Chi tiết">
+                            <field name="ly_do"/>
+                            <field name="so_tien"/>
+                            <field name="so_ngay_ap_dung"/>
+                            <field name="nguoi_quyet_dinh_id"/>
+                        </group>
+                        <group string="Ghi chú">
+                            <field name="ghi_chu" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hr_khen_thuong_ky_luat_tree" model="ir.ui.view">
+            <field name="name">hr.khen.thuong.ky.luat.tree</field>
+            <field name="model">hr_khen_thuong_ky_luat</field>
+            <field name="arch" type="xml">
+                <tree string="Khen thưởng &amp; Kỷ luật"
+                      decoration-success="loai_quyet_dinh=='khen_thuong'"
+                      decoration-danger="loai_quyet_dinh=='ky_luat'">
+                    <field name="nhan_vien_id"/>
+                    <field name="loai_quyet_dinh" widget="badge"
+                           decoration-success="loai_quyet_dinh=='khen_thuong'"
+                           decoration-danger="loai_quyet_dinh=='ky_luat'"/>
+                    <field name="hinh_thuc"/>
+                    <field name="ly_do"/>
+                    <field name="so_tien"/>
+                    <field name="ngay_ap_dung"/>
+                    <field name="nguoi_quyet_dinh_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_hr_khen_thuong_ky_luat_search" model="ir.ui.view">
+            <field name="name">hr.khen.thuong.ky.luat.search</field>
+            <field name="model">hr_khen_thuong_ky_luat</field>
+            <field name="arch" type="xml">
+                <search string="Tìm khen thưởng/kỷ luật">
+                    <field name="nhan_vien_id"/>
+                    <field name="loai_quyet_dinh"/>
+                    <field name="ngay_ap_dung"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_hr_khen_thuong_ky_luat" model="ir.actions.act_window">
+            <field name="name">Khen thưởng &amp; Kỷ luật</field>
+            <field name="res_model">hr_khen_thuong_ky_luat</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_hr_khen_thuong_ky_luat_search"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,46 +1,153 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
+
         <record id="view_van_ban_den_form" model="ir.ui.view">
-            <field name="name">van_ban_den</field>
+            <field name="name">van_ban_den.form</field>
             <field name="model">van_ban_den</field>
             <field name="arch" type="xml">
-                <form>
+                <form string="Văn bản đến">
+                    <header>
+                        <button name="action_tao_cong_viec_xu_ly" type="object"
+                                string="Tạo công việc xử lý" class="btn-primary"
+                                attrs="{'invisible': [('cong_viec_xu_ly_id', '!=', False)]}"/>
+                        <button name="action_set_dang_xu_ly" type="object"
+                                string="Đang xử lý" class="btn-secondary"
+                                attrs="{'invisible': [('trang_thai', 'in', ['da_xu_ly','qua_han','luu_tru'])]}"/>
+                        <button name="action_set_da_xu_ly" type="object"
+                                string="Đã xử lý" class="btn-success"
+                                attrs="{'invisible': [('trang_thai', '=', 'da_xu_ly')]}"/>
+                        <button name="action_set_luu_tru" type="object"
+                                string="Lưu trữ" class="btn-secondary"/>
+                        <button name="action_tom_tat_ai" type="object"
+                                string="AI Tóm tắt" class="btn-info"
+                                icon="fa-magic"/>
+                        <field name="trang_thai" widget="statusbar"
+                               statusbar_visible="cho_xu_ly,dang_xu_ly,da_xu_ly,luu_tru"/>
+                    </header>
                     <sheet>
-                        <div class="oe_read_only" style="font-size:25px">Văn bản đến</div>
-                        <group col="4" string="Thông tin chung">
-                            <field name="ten_van_ban"/>
+                        <div class="oe_title">
+                            <h1><field name="ten_van_ban" placeholder="Tên văn bản đến..."/></h1>
+                            <h3 class="text-muted"><field name="so_hieu_van_ban" placeholder="Số hiệu văn bản"/></h3>
+                        </div>
+                        <group col="4">
                             <field name="so_van_ban_den"/>
-                            <field name="so_hieu_van_ban"/>
+                            <field name="do_mat"/>
+                            <field name="ngay_phat_hanh"/>
+                            <field name="ngay_den"/>
+                            <field name="ngay_het_han_xu_ly"/>
+                            <field name="so_ngay_con_lai"/>
                             <field name="noi_gui_den"/>
+                            <field name="loai_van_ban_id"/>
                         </group>
+                        <group col="4" string="Phân công xử lý (HRM)">
+                            <field name="don_vi_nhan_id"/>
+                            <field name="nguoi_giao_viec_id"/>
+                            <field name="nhan_vien_xu_ly_id"/>
+                            <field name="cong_viec_xu_ly_id"
+                                   attrs="{'invisible': [('cong_viec_xu_ly_id', '=', False)]}"/>
+                        </group>
+                        <notebook>
+                            <page string="Nội dung trích yếu">
+                                <field name="noi_dung" nolabel="1" placeholder="Nhập nội dung trích yếu văn bản..."/>
+                            </page>
+                            <page string="Tóm tắt AI (Mức 3)">
+                                <field name="tom_tat_ai" nolabel="1" readonly="1" placeholder="Bấm nút 'AI Tóm tắt' trên thanh header để sinh tóm tắt tự động..."/>
+                            </page>
+                            <page string="Ghi chú &amp; Tệp đính kèm">
+                                <field name="ghi_chu" placeholder="Ghi chú thêm..."/>
+                                <field name="tep_dinh_kem" filename="ten_van_ban"/>
+                            </page>
+                        </notebook>
                     </sheet>
-                    
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
                 </form>
             </field>
         </record>
 
         <record id="view_van_ban_den_tree" model="ir.ui.view">
-            <field name="name">van_ban_den</field>
+            <field name="name">van_ban_den.tree</field>
             <field name="model">van_ban_den</field>
             <field name="arch" type="xml">
-                <tree>
-                    <field name="ten_van_ban"/>
+                <tree string="Văn bản đến" decoration-danger="trang_thai=='qua_han'" decoration-warning="so_ngay_con_lai&gt;0 and so_ngay_con_lai&lt;=2" decoration-success="trang_thai=='da_xu_ly'">
                     <field name="so_van_ban_den"/>
+                    <field name="ten_van_ban"/>
                     <field name="so_hieu_van_ban"/>
                     <field name="noi_gui_den"/>
+                    <field name="ngay_den"/>
+                    <field name="ngay_het_han_xu_ly"/>
+                    <field name="so_ngay_con_lai"/>
+                    <field name="nhan_vien_xu_ly_id"/>
+                    <field name="don_vi_nhan_id"/>
+                    <field name="loai_van_ban_id"/>
+                    <field name="trang_thai" widget="badge"
+                           decoration-danger="trang_thai=='qua_han'"
+                           decoration-warning="trang_thai in ['cho_xu_ly','dang_xu_ly']"
+                           decoration-success="trang_thai=='da_xu_ly'"/>
                 </tree>
             </field>
         </record>
 
-        <record model="ir.ui.view" id="van_ban_den_search">
+        <record id="view_van_ban_den_kanban" model="ir.ui.view">
+            <field name="name">van_ban_den.kanban</field>
             <field name="model">van_ban_den</field>
             <field name="arch" type="xml">
-                <search>
+                <kanban default_group_by="trang_thai">
                     <field name="ten_van_ban"/>
-                    <field name="so_van_ban_den"/>
                     <field name="so_hieu_van_ban"/>
                     <field name="noi_gui_den"/>
+                    <field name="ngay_het_han_xu_ly"/>
+                    <field name="so_ngay_con_lai"/>
+                    <field name="nhan_vien_xu_ly_id"/>
+                    <field name="trang_thai"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                <div class="oe_kanban_details">
+                                    <strong><field name="ten_van_ban"/></strong>
+                                    <div><field name="so_hieu_van_ban"/></div>
+                                    <div>Từ: <field name="noi_gui_den"/></div>
+                                    <div>NV xử lý: <field name="nhan_vien_xu_ly_id"/></div>
+                                    <div>Hạn: <field name="ngay_het_han_xu_ly"/>
+                                         (<field name="so_ngay_con_lai"/> ngày)</div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="view_van_ban_den_search" model="ir.ui.view">
+            <field name="name">van_ban_den.search</field>
+            <field name="model">van_ban_den</field>
+            <field name="arch" type="xml">
+                <search string="Tìm văn bản đến">
+                    <field name="ten_van_ban"/>
+                    <field name="so_hieu_van_ban"/>
+                    <field name="noi_gui_den"/>
+                    <field name="nhan_vien_xu_ly_id"/>
+                    <field name="loai_van_ban_id"/>
+                    <separator/>
+                    <filter string="Quá hạn" name="overdue"
+                            domain="[('trang_thai','=','qua_han')]"/>
+                    <filter string="Sắp đến hạn (≤2 ngày)" name="due_soon"
+                            domain="[('so_ngay_con_lai','&gt;=',0),('so_ngay_con_lai','&lt;=',2)]"/>
+                    <filter string="Chờ xử lý" name="cho_xu_ly"
+                            domain="[('trang_thai','=','cho_xu_ly')]"/>
+                    <separator/>
+                    <group expand="0" string="Nhóm theo">
+                        <filter string="Trạng thái" name="group_state"
+                                context="{'group_by':'trang_thai'}"/>
+                        <filter string="Loại văn bản" name="group_loai"
+                                context="{'group_by':'loai_van_ban_id'}"/>
+                        <filter string="Người xử lý" name="group_nv"
+                                context="{'group_by':'nhan_vien_xu_ly_id'}"/>
+                    </group>
                 </search>
             </field>
         </record>
@@ -48,10 +155,16 @@
         <record id="action_van_ban_den" model="ir.actions.act_window">
             <field name="name">Văn bản đến</field>
             <field name="res_model">van_ban_den</field>
-            <field name="view_mode">tree,form</field>
-            <field name="search_view_id" ref = "van_ban_den_search"/>
+            <field name="view_mode">tree,kanban,form</field>
+            <field name="search_view_id" ref="view_van_ban_den_search"/>
+            <field name="context">{'search_default_cho_xu_ly': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo văn bản đến đầu tiên
+                </p>
+                <p>Mỗi VB đến có thể giao cho 1 nhân viên từ HRM để xử lý. Khi hết hạn, hệ thống tự động nhắc việc qua Telegram (nếu cấu hình).</p>
+            </field>
         </record>
+
     </data>
 </odoo>
-        
-    

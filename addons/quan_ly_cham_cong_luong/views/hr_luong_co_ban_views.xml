@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_hr_luong_co_ban_form" model="ir.ui.view">
+            <field name="name">hr.luong.co.ban.form</field>
+            <field name="model">hr_luong_co_ban</field>
+            <field name="arch" type="xml">
+                <form string="Lương cơ bản">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="nhan_vien_id"/></h1>
+                        </div>
+                        <group col="4" string="Thông tin lương">
+                            <field name="nhan_vien_id"/>
+                            <field name="ma_dinh_danh"/>
+                            <!-- <field name="don_vi_id"/> -->
+                            <field name="hieu_luc_tu"/>
+                        </group>
+                        <group col="4" string="Lương &amp; Phụ cấp">
+                            <field name="luong_co_ban"/>
+                            <field name="phu_cap_an_trua"/>
+                            <field name="phu_cap_trach_nhiem"/>
+                            <field name="phu_cap_xang_xe"/>
+                            <field name="phu_cap_dien_thoai"/>
+                        </group>
+                        <group string="Ghi chú">
+                            <field name="ghi_chu" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hr_luong_co_ban_tree" model="ir.ui.view">
+            <field name="name">hr.luong.co.ban.tree</field>
+            <field name="model">hr_luong_co_ban</field>
+            <field name="arch" type="xml">
+                <tree string="Lương cơ bản">
+                    <field name="nhan_vien_id"/>
+                    <field name="ma_dinh_danh"/>
+                    <!-- <field name="don_vi_id"/> -->
+                    <field name="luong_co_ban"/>
+                    <field name="phu_cap_an_trua"/>
+                    <field name="phu_cap_trach_nhiem"/>
+                    <field name="phu_cap_xang_xe"/>
+                    <field name="phu_cap_dien_thoai"/>
+                    <field name="hieu_luc_tu"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_hr_luong_co_ban_search" model="ir.ui.view">
+            <field name="name">hr.luong.co.ban.search</field>
+            <field name="model">hr_luong_co_ban</field>
+            <field name="arch" type="xml">
+                <search string="Tìm lương cơ bản">
+                    <field name="nhan_vien_id"/>
+                    <!-- <field name="don_vi_id"/> -->
+                </search>
+            </field>
+        </record>
+
+        <record id="action_hr_luong_co_ban" model="ir.actions.act_window">
+            <field name="name">Lương cơ bản</field>
+            <field name="res_model">hr_luong_co_ban</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_hr_luong_co_ban_search"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_qlkh_customer,qlkh.customer.qlkh.customer,model_qlkh_customer,base.group_user,1,1,1,1
+access_qlkh_task,qlkh.task.qlkh.task,model_qlkh_task,base.group_user,1,1,1,1
+access_qlkh_interaction,qlkh.interaction.qlkh.interaction,model_qlkh_interaction,base.group_user,1,1,1,1
+access_qlkh_contract,qlkh.contract.qlkh.contract,model_qlkh_contract,base.group_user,1,1,1,1
+access_qlkh_contact,access_qlkh_contact,model_qlkh_contact,base.group_user,1,1,1,1
+access_qlkh_opportunity,access_qlkh_opportunity,model_qlkh_opportunity,base.group_user,1,1,1,1
+access_qlkh_appointment,access_qlkh_appointment,model_qlkh_appointment,base.group_user,1,1,1,1
+access_qlkh_document,access_qlkh_document,model_qlkh_document,base.group_user,1,1,1,1
+access_qlkh_task_history,access_qlkh_task_history,model_qlkh_task_history,base.group_user,1,1,1,1

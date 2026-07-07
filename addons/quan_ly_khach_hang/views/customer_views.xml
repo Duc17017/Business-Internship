@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+<data>
+
+    <!-- Form KH đầy đủ các tab (ghi đè view cũ view_qlkh_customer_form) -->
+    <record id="view_qlkh_customer_form_full" model="ir.ui.view">
+        <field name="name">qlkh.customer.form.full</field>
+        <field name="model">qlkh.customer</field>
+        <field name="inherit_id" ref="view_qlkh_customer_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="replace">
+                <notebook>
+                    <page string="Thông tin">
+                        <group>
+                            <group string="Thông tin khách hàng">
+                                <field name="ma_khach_hang"/>
+                                <field name="ten_khach_hang"/>
+                                <field name="loai_khach_hang"/>
+                                <field name="company_name"/>
+                                <field name="nguoi_dai_dien"/>
+                                <field name="ma_so_thue"/>
+                            </group>
+
+                            <group string="Thông tin liên hệ">
+                                <field name="so_dien_thoai"/>
+                                <field name="email"/>
+                                <field name="dia_chi"/>
+                                <field name="website"/>
+                            </group>
+                        </group>
+
+                        <group>
+                            <group string="Thông tin quản lý">
+                                <field name="nguon_khach_hang"/>
+                                <field name="muc_do_uu_tien"/>
+                                <field name="nhan_vien_phu_trach_id"/>
+                                <field name="trang_thai"/>
+                            </group>
+
+                            <group string="Thời gian hợp tác">
+                                <field name="ngay_bat_dau_hop_tac"/>
+                                <field name="ngay_ket_thuc_hop_tac"/>
+                                <field name="ngay_bat_dau" invisible="1"/>
+                                <field name="ngay_ket_thuc" invisible="1"/>
+                            </group>
+                        </group>
+                    </page>
+
+                    <page string="Lịch sử tương tác">
+                        <field name="interaction_ids">
+                            <tree editable="bottom">
+                                <field name="ngay_tuong_tac"/>
+                                <field name="loai_tuong_tac"/>
+                                <field name="nhan_vien_id"/>
+                                <field name="noi_dung"/>
+                                <field name="phan_hoi"/>
+                                <field name="need_follow_up"/>
+                            </tree>
+                        </field>
+                    </page>
+
+                    <page string="Công việc">
+                        <field name="task_ids">
+                            <tree editable="bottom">
+                                <field name="name"/>
+                                <field name="employee_id"/>
+                                <field name="deadline"/>
+                                <field name="priority"/>
+                                <field name="state"/>
+                            </tree>
+                        </field>
+                    </page>
+
+                    <page string="Ghi chú">
+                        <field name="ghi_chu"/>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+</data>
+</odoo>

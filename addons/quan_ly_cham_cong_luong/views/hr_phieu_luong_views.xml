@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_hr_phieu_luong_form" model="ir.ui.view">
+            <field name="name">hr.phieu.luong.form</field>
+            <field name="model">hr_phieu_luong</field>
+            <field name="arch" type="xml">
+                <form string="Phiếu lương tháng">
+                    <header>
+                        <button name="action_chot_phieu_luong" type="object"
+                                string="Chốt phiếu lương" class="btn-primary"
+                                attrs="{'invisible': [('trang_thai','=','phat_hanh')]}"/>
+                        <button name="action_phat_hanh" type="object"
+                                string="Phát hành &amp; Gửi Telegram"
+                                class="btn-success"
+                                attrs="{'invisible': [('trang_thai','=','phat_hanh')]}"
+                                icon="fa-paper-plane"/>
+                        <button name="action_ai_comment" type="object"
+                                string="AI nhận xét" class="btn-info"
+                                icon="fa-magic"/>
+                        <field name="trang_thai" widget="statusbar"
+                               statusbar_visible="nhap,da_chot,phat_hanh"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="display_name" readonly="1"/></h1>
+                        </div>
+                        <group col="4" string="Thông tin phiếu lương">
+                            <field name="ma_phieu_luong"/>
+                            <field name="nhan_vien_id"/>
+                            <!-- <field name="don_vi_id"/> -->
+                            <field name="thang"/>
+                            <field name="nam"/>
+                        </group>
+
+                        <group col="4" string="Chấm công">
+                            <field name="so_ngay_cong_chuan"/>
+                            <field name="so_ngay_di_lam"/>
+                        </group>
+
+                        <group col="4" string="Các khoản thu nhập">
+                            <field name="luong_co_ban"/>
+                            <field name="luong_ngay"/>
+                            <field name="tong_phu_cap"/>
+                            <field name="tong_khen_thuong"/>
+                            <field name="tong_ot"/>
+                        </group>
+
+                        <group col="4" string="Các khoản khấu trừ">
+                            <field name="tong_ky_luat"/>
+                        </group>
+
+                        <group col="2" string="Thực lĩnh">
+                            <field name="thuc_linh" decoration-danger="1"
+                                   class="oe_subtotal_footer_separator"
+                                   widget="monetary"/>
+                        </group>
+
+                        <group col="4" string="Phương thức nhận lương">
+                            <field name="phuong_thuc_nhan"/>
+                            <field name="ngan_hang"/>
+                            <field name="so_tai_khoan"/>
+                        </group>
+
+                        <notebook>
+                            <page string="Nhận xét AI (Mức 3)">
+                                <field name="ai_comment" nolabel="1" readonly="1"
+                                       placeholder="Bấm 'AI nhận xét' để sinh nhận xét..."/>
+                            </page>
+                            <page string="Ghi chú">
+                                <field name="ghi_chu" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hr_phieu_luong_tree" model="ir.ui.view">
+            <field name="name">hr.phieu.luong.tree</field>
+            <field name="model">hr_phieu_luong</field>
+            <field name="arch" type="xml">
+                <tree string="Phiếu lương tháng"
+                      decoration-warning="trang_thai=='da_chot'"
+                      decoration-success="trang_thai=='phat_hanh'">
+                    <field name="ma_phieu_luong"/>
+                    <field name="nhan_vien_id"/>
+                    <!-- <field name="don_vi_id"/> -->
+                    <field name="thang"/>
+                    <field name="nam"/>
+                    <field name="so_ngay_di_lam"/>
+                    <field name="luong_co_ban"/>
+                    <field name="tong_phu_cap"/>
+                    <field name="tong_khen_thuong"/>
+                    <field name="tong_ky_luat"/>
+                    <field name="tong_ot"/>
+                    <field name="thuc_linh"/>
+                    <field name="trang_thai" widget="badge"
+                           decoration-info="trang_thai=='nhap'"
+                           decoration-warning="trang_thai=='da_chot'"
+                           decoration-success="trang_thai=='phat_hanh'"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_hr_phieu_luong_search" model="ir.ui.view">
+            <field name="name">hr.phieu.luong.search</field>
+            <field name="model">hr_phieu_luong</field>
+            <field name="arch" type="xml">
+                <search string="Tìm phiếu lương">
+                    <field name="ma_phieu_luong"/>
+                    <field name="nhan_vien_id"/>
+                    <field name="thang"/>
+                    <field name="nam"/>
+                    <separator/>
+                    <filter string="Đã phát hành" name="phat_hanh"
+                            domain="[('trang_thai','=','phat_hanh')]"/>
+                    <group expand="0" string="Nhóm theo">
+                        <filter string="Tháng/Năm" name="group_thang"
+                                context="{'group_by':'nam'}"/>
+                        <filter string="Nhân viên" name="group_nv"
+                                context="{'group_by':'nhan_vien_id'}"/>
+                        <!-- <filter string="Phòng ban" name="group_don_vi"
+                                context="{'group_by':'don_vi_id'}"/> -->
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_hr_phieu_luong" model="ir.actions.act_window">
+            <field name="name">Phiếu lương tháng</field>
+            <field name="res_model">hr_phieu_luong</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_hr_phieu_luong_search"/>
+        </record>
+
+        <!-- ============ Server Action: Chốt công tháng (Mức 2) ============ -->
+        <record id="action_server_chot_cong_thang" model="ir.actions.server">
+            <field name="name">Chốt công tháng (tự tạo phiếu lương)</field>
+            <field name="model_id" ref="model_hr_phieu_luong"/>
+            <field name="state">code</field>
+            <field name="code">
+                result = model.action_chot_cong_thang()
+            </field>
+        </record>
+
+    </data>
+</odoo>

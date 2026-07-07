@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <template id="ai_van_ban_template" name="AI Summary - Văn bản">
+            <t t-call="web.layout">
+                <div class="container mt-4 mb-5">
+                    <h1 class="mb-3"><i class="fa fa-file-text-o"/> AI Tóm tắt Văn bản</h1>
+                    <p class="text-muted">
+                        Module Mức 3: tóm tắt nội dung văn bản đến/đi bằng rule-based
+                        hoặc OpenAI (nếu cấu hình <code>qlkh.openai_api_key</code>).
+                    </p>
+
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <div class="card text-white bg-primary mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fa fa-inbox"/> Tổng VB đến</h5>
+                                    <p class="card-text display-6">
+                                        <t t-esc="summary.get('tong_vb_den', 0)"/>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-white bg-success mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fa fa-send"/> Tổng VB đi</h5>
+                                    <p class="card-text display-6">
+                                        <t t-esc="summary.get('tong_vb_di', 0)"/>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-white bg-danger mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fa fa-warning"/> Quá hạn</h5>
+                                    <p class="card-text display-6">
+                                        <t t-esc="summary.get('tong_qua_han', 0)"/>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="mt-4">VB đến theo trạng thái</h3>
+                    <table class="table table-striped">
+                        <thead><tr><th>Trạng thái</th><th class="text-right">Số lượng</th></tr></thead>
+                        <tbody>
+                            <t t-foreach="summary.get('vb_den_theo_trang_thai', {}).items()" t-as="item">
+                                <tr><td><t t-esc="item[0]"/></td>
+                                    <td class="text-right" t-esc="item[1]"/></tr>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <h3 class="mt-4">VB đi theo trạng thái</h3>
+                    <table class="table table-striped">
+                        <thead><tr><th>Trạng thái</th><th class="text-right">Số lượng</th></tr></thead>
+                        <tbody>
+                            <t t-foreach="summary.get('vb_di_theo_trang_thai', {}).items()" t-as="item">
+                                <tr><td><t t-esc="item[0]"/></td>
+                                    <td class="text-right" t-esc="item[1]"/></tr>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <t t-if="summary.get('top_vb_qua_han')">
+                        <h3 class="mt-4">VB đến sắp/quá hạn</h3>
+                        <table class="table table-striped">
+                            <thead><tr><th>Số</th><th>Tên VB</th><th>Nơi gửi</th><th>NV xử lý</th><th>Hạn</th></tr></thead>
+                            <tbody>
+                                <t t-foreach="summary['top_vb_qua_han']" t-as="vb">
+                                    <tr><td><t t-esc="vb['so']"/></td>
+                                        <td><t t-esc="vb['ten']"/></td>
+                                        <td><t t-esc="vb['noi_gui']"/></td>
+                                        <td><t t-esc="vb['nv_xu_ly']"/></td>
+                                        <td><t t-esc="vb['han']"/></td></tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </t>
+                </div>
+            </t>
+        </template>
+
+    </data>
+</odoo>

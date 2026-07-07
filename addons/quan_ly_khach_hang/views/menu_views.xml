@@ -1,0 +1,20 @@
+<odoo>
+    <data>
+        <menuitem id="menu_qlkh_root"
+                  name="QL Khách hàng"
+                  sequence="20"/>
+
+        <menuitem id="menu_qlkh_customer"
+                  name="Khách hàng"
+                  parent="menu_qlkh_root"
+                  action="action_qlkh_customer"
+                  sequence="1"/>
+
+        <menuitem id="menu_qlkh_ai"
+                  name="AI Dashboard"
+                  parent="menu_qlkh_root"
+                  action="action_open_ai_dashboard"
+                  sequence="5"
+                  groups="base.group_user"/>
+    </data>
+</odoo>

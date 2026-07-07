@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <!-- Sequence Số hợp đồng -->
+        <record id="seq_hop_dong_lao_dong" model="ir.sequence">
+            <field name="name">Số hợp đồng lao động</field>
+            <field name="code">hop_dong_lao_dong</field>
+            <field name="prefix">HĐ-%(y)s-</field>
+            <field name="padding">4</field>
+        </record>
+
+        <!-- Action mở danh sách HĐLĐ -->
+        <record id="action_hop_dong_lao_dong" model="ir.actions.act_window">
+            <field name="name">Hợp đồng lao động</field>
+            <field name="res_model">hop_dong_lao_dong</field>
+            <field name="view_mode">tree,form,kanban</field>
+            <field name="context">{'search_default_group_by_trang_thai': 1}</field>
+        </record>
+
+        <!-- Search view -->
+        <record id="view_hop_dong_lao_dong_search" model="ir.ui.view">
+            <field name="name">hop_dong_lao_dong.search</field>
+            <field name="model">hop_dong_lao_dong</field>
+            <field name="arch" type="xml">
+                <search string="Tìm kiếm hợp đồng">
+                    <field name="so_hop_dong"/>
+                    <field name="nhan_vien_id"/>
+                    <field name="loai_hop_dong"/>
+                    <field name="trang_thai"/>
+                    <separator/>
+                    <filter string="Đang hiệu lực" name="filter_hieu_luc"
+                        domain="[('trang_thai','=','hieu_luc')]"/>
+                    <filter string="Sắp hết hạn" name="filter_sap_het_han"
+                        domain="[('sap_het_han','=',True)]"/>
+                    <filter string="Đã hết hạn" name="filter_het_han"
+                        domain="[('trang_thai','=','het_han')]"/>
+                    <group expand="0" string="Nhóm">
+                        <filter string="Trạng thái" name="group_by_trang_thai"
+                            context="{'group_by':'trang_thai'}"/>
+                        <filter string="Loại hợp đồng" name="group_by_loai"
+                            context="{'group_by':'loai_hop_dong'}"/>
+                        <filter string="Nhân viên" name="group_by_nv"
+                            context="{'group_by':'nhan_vien_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Tree view -->
+        <record id="view_hop_dong_lao_dong_tree" model="ir.ui.view">
+            <field name="name">hop_dong_lao_dong.tree</field>
+            <field name="model">hop_dong_lao_dong</field>
+            <field name="arch" type="xml">
+                <tree decoration-warning="sap_het_han==True"
+                      decoration-muted="trang_thai in ('het_han','thanh_ly')"
+                      decoration-success="trang_thai=='hieu_luc'">
+                    <field name="so_hop_dong"/>
+                    <field name="nhan_vien_id"/>
+                    <field name="loai_hop_dong"/>
+                    <field name="ngay_ky"/>
+                    <field name="ngay_hieu_luc"/>
+                    <field name="ngay_het_han"/>
+                    <field name="so_ngay_con_lai" widget="integer"
+                        decoration-danger="sap_het_han"/>
+                    <field name="tong_luong" widget="monetary"/>
+                    <field name="trang_thai" widget="badge"
+                        decoration-success="trang_thai=='hieu_luc'"
+                        decoration-warning="trang_thai=='nhap'"
+                        decoration-danger="trang_thai=='het_han'"
+                        decoration-muted="trang_thai=='thanh_ly'"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form view -->
+        <record id="view_hop_dong_lao_dong_form" model="ir.ui.view">
+            <field name="name">hop_dong_lao_dong.form</field>
+            <field name="model">hop_dong_lao_dong</field>
+            <field name="arch" type="xml">
+                <form string="Hợp đồng lao động">
+                    <header>
+                        <button name="action_set_hieu_luc"
+                            string="Kích hoạt hiệu lực"
+                            type="object"
+                            class="btn-primary"
+                            invisible="trang_thai != 'nhap'"/>
+                        <button name="action_thanh_ly"
+                            string="Thanh lý"
+                            type="object"
+                            class="btn-warning"
+                            invisible="trang_thai == 'thanh_ly'"/>
+                        <field name="trang_thai" widget="statusbar"
+                            statusbar_visible="nhap,hieu_luc,het_han,thanh_ly"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_set_hieu_luc"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-check-circle">
+                                <field name="so_ngay_con_lai"
+                                    widget="integer" string="Còn (ngày)"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="so_hop_dong"
+                                    placeholder="Số hợp đồng"/>
+                            </h1>
+                            <h2>
+                                <field name="nhan_vien_id"
+                                    placeholder="Chọn nhân viên"/>
+                            </h2>
+                        </div>
+                        <group>
+                            <group string="Thông tin hợp đồng">
+                                <field name="loai_hop_dong"/>
+                                <field name="ngay_ky"/>
+                                <field name="ngay_hieu_luc"/>
+                                <field name="thoi_han_thang"
+                                    invisible="loai_hop_dong == 'khong_thoi_han'"/>
+                                <field name="ngay_het_han"
+                                    invisible="loai_hop_dong == 'khong_thoi_han'"/>
+                            </group>
+                            <group string="Công việc &amp; Lương">
+                                <field name="cong_viec"/>
+                                <field name="dia_diem_lam_viec"/>
+                                <field name="muc_luong" widget="monetary"/>
+                                <field name="phu_cap" widget="monetary"/>
+                                <field name="tong_luong" widget="monetary"
+                                    class="oe_subtotal_footer_separator"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="ghi_chu" placeholder="Ghi chú thêm về hợp đồng..."/>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Menu trong Quản lý Nhân sự -->
+        <menuitem id="menu_hop_dong_lao_dong_root"
+            name="Hợp đồng lao động"
+            parent="menu_root"
+            sequence="40"
+            action="action_hop_dong_lao_dong"
+            groups="base.group_user"/>
+
+    </data>
+</odoo>

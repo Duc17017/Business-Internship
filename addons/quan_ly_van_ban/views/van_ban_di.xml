@@ -1,57 +1,125 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
+
         <record id="view_van_ban_di_form" model="ir.ui.view">
-            <field name="name">van_ban_di</field>
+            <field name="name">van_ban_di.form</field>
             <field name="model">van_ban_di</field>
             <field name="arch" type="xml">
-                <form>
+                <form string="Văn bản đi">
+                    <header>
+                        <button name="action_gui_duyet" type="object"
+                                string="Gửi duyệt" class="btn-primary"
+                                attrs="{'invisible': [('trang_thai','in',['cho_duyet','da_duyet','da_gui','huy'])]}"/>
+                        <button name="action_duyet" type="object"
+                                string="Duyệt" class="btn-success"
+                                attrs="{'invisible': [('trang_thai','in',['nhap','da_duyet','da_gui','huy'])]}"/>
+                        <button name="action_da_gui" type="object"
+                                string="Đã gửi đi" class="btn-primary"
+                                attrs="{'invisible': [('trang_thai','in',['nhap','cho_duyet','da_gui','huy'])]}"/>
+                        <button name="action_huy" type="object"
+                                string="Hủy" class="btn-danger"
+                                attrs="{'invisible': [('trang_thai','=','huy')]}"/>
+                        <button name="action_tom_tat_ai" type="object"
+                                string="AI Tóm tắt" class="btn-info"
+                                icon="fa-magic"/>
+                        <field name="trang_thai" widget="statusbar"
+                               statusbar_visible="nhap,cho_duyet,da_duyet,da_gui"/>
+                    </header>
                     <sheet>
-                        <div class="oe_read_only" style="font-size:25px">Văn bản đến</div>
-                        <group col="4" string="Thông tin chung">
-                            <field name="ten_van_ban"/>
+                        <div class="oe_title">
+                            <h1><field name="ten_van_ban" placeholder="Tên văn bản đi..."/></h1>
+                            <h3 class="text-muted"><field name="so_hieu_van_ban" placeholder="Số hiệu văn bản"/></h3>
+                        </div>
+                        <group col="4">
                             <field name="so_van_ban_di"/>
-                            <field name="so_hieu_van_ban"/>
+                            <field name="do_mat"/>
+                            <field name="ngay_di"/>
+                            <field name="loai_van_ban_id"/>
                             <field name="noi_nhan"/>
                         </group>
+                        <group col="4" string="Soạn thảo &amp; Ký duyệt (HRM)">
+                            <field name="don_vi_soan_thao_id"/>
+                            <field name="nguoi_soan_thao_id"/>
+                            <field name="nguoi_ky_id"/>
+                        </group>
+                        <notebook>
+                            <page string="Nội dung">
+                                <field name="noi_dung" nolabel="1" placeholder="Nội dung văn bản..."/>
+                            </page>
+                            <page string="Tóm tắt AI (Mức 3)">
+                                <field name="tom_tat_ai" nolabel="1" readonly="1" placeholder="Bấm nút 'AI Tóm tắt'..."/>
+                            </page>
+                            <page string="Ghi chú &amp; Tệp">
+                                <field name="ghi_chu"/>
+                                <field name="tep_dinh_kem" filename="ten_van_ban"/>
+                            </page>
+                        </notebook>
                     </sheet>
-                    
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
                 </form>
             </field>
         </record>
 
         <record id="view_van_ban_di_tree" model="ir.ui.view">
-            <field name="name">van_ban_di</field>
+            <field name="name">van_ban_di.tree</field>
             <field name="model">van_ban_di</field>
             <field name="arch" type="xml">
-                <tree>
-                    <field name="ten_van_ban"/>
+                <tree string="Văn bản đi" decoration-success="trang_thai=='da_gui'" decoration-warning="trang_thai in ['cho_duyet','nhap']" decoration-danger="trang_thai=='huy'">
                     <field name="so_van_ban_di"/>
+                    <field name="ten_van_ban"/>
                     <field name="so_hieu_van_ban"/>
                     <field name="noi_nhan"/>
+                    <field name="ngay_di"/>
+                    <field name="nguoi_soan_thao_id"/>
+                    <field name="nguoi_ky_id"/>
+                    <field name="don_vi_soan_thao_id"/>
+                    <field name="loai_van_ban_id"/>
+                    <field name="trang_thai" widget="badge"
+                           decoration-info="trang_thai in ['nhap','cho_duyet']"
+                           decoration-success="trang_thai=='da_gui'"
+                           decoration-danger="trang_thai=='huy'"/>
                 </tree>
             </field>
         </record>
 
-        <record model="ir.ui.view" id="van_ban_di_search">
+        <record id="view_van_ban_di_search" model="ir.ui.view">
+            <field name="name">van_ban_di.search</field>
             <field name="model">van_ban_di</field>
             <field name="arch" type="xml">
-                <search>
+                <search string="Tìm văn bản đi">
                     <field name="ten_van_ban"/>
-                    <field name="so_van_ban_di"/>
                     <field name="so_hieu_van_ban"/>
                     <field name="noi_nhan"/>
+                    <field name="nguoi_soan_thao_id"/>
+                    <field name="nguoi_ky_id"/>
+                    <field name="loai_van_ban_id"/>
+                    <group expand="0" string="Nhóm theo">
+                        <filter string="Trạng thái" name="group_state"
+                                context="{'group_by':'trang_thai'}"/>
+                        <filter string="Đơn vị soạn thảo" name="group_don_vi"
+                                context="{'group_by':'don_vi_soan_thao_id'}"/>
+                    </group>
                 </search>
             </field>
         </record>
 
         <record id="action_van_ban_di" model="ir.actions.act_window">
-            <field name="name">Văn bản đến</field>
+            <field name="name">Văn bản đi</field>
             <field name="res_model">van_ban_di</field>
             <field name="view_mode">tree,form</field>
-            <field name="search_view_id" ref = "van_ban_di_search"/>
+            <field name="search_view_id" ref="view_van_ban_di_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo văn bản đi đầu tiên
+                </p>
+                <p>Văn bản đi do đơn vị trong HRM soạn thảo, có người ký duyệt, theo dõi trạng thái gửi đi.</p>
+            </field>
         </record>
+
     </data>
 </odoo>
-        
-    

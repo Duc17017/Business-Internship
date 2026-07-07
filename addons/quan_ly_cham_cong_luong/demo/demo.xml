@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ============ LƯƠNG CƠ BẢN ============ -->
+        <record id="luong_cb_a" model="hr_luong_co_ban">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_nguyen_van_a"/>
+            <field name="luong_co_ban">25000000</field>
+            <field name="phu_cap_an_trua">1500000</field>
+            <field name="phu_cap_trach_nhiem">3000000</field>
+            <field name="phu_cap_xang_xe">1000000</field>
+            <field name="phu_cap_dien_thoai">500000</field>
+            <field name="hieu_luc_tu">2026-01-01</field>
+        </record>
+
+        <record id="luong_cb_b" model="hr_luong_co_ban">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_tran_thi_b"/>
+            <field name="luong_co_ban">15000000</field>
+            <field name="phu_cap_an_trua">1500000</field>
+            <field name="phu_cap_trach_nhiem">500000</field>
+            <field name="phu_cap_xang_xe">800000</field>
+            <field name="phu_cap_dien_thoai">300000</field>
+            <field name="hieu_luc_tu">2026-01-01</field>
+        </record>
+
+        <record id="luong_cb_c" model="hr_luong_co_ban">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_le_van_c"/>
+            <field name="luong_co_ban">13000000</field>
+            <field name="phu_cap_an_trua">1500000</field>
+            <field name="phu_cap_trach_nhiem">0</field>
+            <field name="phu_cap_xang_xe">600000</field>
+            <field name="hieu_luc_tu">2026-01-01</field>
+        </record>
+
+        <record id="luong_cb_d" model="hr_luong_co_ban">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_pham_thi_d"/>
+            <field name="luong_co_ban">18000000</field>
+            <field name="phu_cap_an_trua">1500000</field>
+            <field name="phu_cap_trach_nhiem">2000000</field>
+            <field name="phu_cap_dien_thoai">300000</field>
+            <field name="hieu_luc_tu">2026-01-01</field>
+        </record>
+
+        <record id="luong_cb_e" model="hr_luong_co_ban">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_hoang_van_e"/>
+            <field name="luong_co_ban">22000000</field>
+            <field name="phu_cap_an_trua">1500000</field>
+            <field name="phu_cap_trach_nhiem">2500000</field>
+            <field name="phu_cap_dien_thoai">500000</field>
+            <field name="hieu_luc_tu">2026-01-01</field>
+        </record>
+
+        <record id="luong_cb_f" model="hr_luong_co_ban">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_vo_thi_f"/>
+            <field name="luong_co_ban">12000000</field>
+            <field name="phu_cap_an_trua">1500000</field>
+            <field name="hieu_luc_tu">2026-08-01</field>
+        </record>
+
+        <record id="luong_cb_g" model="hr_luong_co_ban">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_dang_thu_viec"/>
+            <field name="luong_co_ban">10000000</field>
+            <field name="phu_cap_an_trua">1000000</field>
+            <field name="hieu_luc_tu">2026-05-15</field>
+        </record>
+
+        <!-- ============ CHẤM CÔNG THÁNG 6/2026 (một số ngày) ============ -->
+        <record id="cc_a_01" model="hr_cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_nguyen_van_a"/>
+            <field name="ngay_cham_cong">2026-06-01</field>
+            <field name="trang_thai">di_lam</field>
+            <field name="so_gio_tang_ca">2</field>
+            <field name="nguoi_xac_nhan">Hoàng Văn Em</field>
+        </record>
+        <record id="cc_a_02" model="hr_cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_nguyen_van_a"/>
+            <field name="ngay_cham_cong">2026-06-02</field>
+            <field name="trang_thai">di_lam</field>
+            <field name="so_gio_tang_ca">3</field>
+        </record>
+        <record id="cc_a_03" model="hr_cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_nguyen_van_a"/>
+            <field name="ngay_cham_cong">2026-06-03</field>
+            <field name="trang_thai">nghi_co_phep</field>
+        </record>
+        <record id="cc_a_04" model="hr_cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_nguyen_van_a"/>
+            <field name="ngay_cham_cong">2026-06-15</field>
+            <field name="trang_thai">di_lam</field>
+            <field name="so_gio_tang_ca">4</field>
+        </record>
+        <record id="cc_a_05" model="hr_cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_nguyen_van_a"/>
+            <field name="ngay_cham_cong">2026-06-20</field>
+            <field name="trang_thai">di_lam</field>
+        </record>
+        <record id="cc_a_06" model="hr_cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_nguyen_van_a"/>
+            <field name="ngay_cham_cong">2026-06-25</field>
+            <field name="trang_thai">di_lam</field>
+            <field name="so_gio_tang_ca">2</field>
+        </record>
+
+        <record id="cc_b_01" model="hr_cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_tran_thi_b"/>
+            <field name="ngay_cham_cong">2026-06-01</field>
+            <field name="trang_thai">di_lam</field>
+        </record>
+        <record id="cc_b_02" model="hr_cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_tran_thi_b"/>
+            <field name="ngay_cham_cong">2026-06-02</field>
+            <field name="trang_thai">di_lam</field>
+        </record>
+        <record id="cc_b_03" model="hr_cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_tran_thi_b"/>
+            <field name="ngay_cham_cong">2026-06-10</field>
+            <field name="trang_thai">nua_ngay</field>
+        </record>
+        <record id="cc_b_04" model="hr_cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_tran_thi_b"/>
+            <field name="ngay_cham_cong">2026-06-15</field>
+            <field name="trang_thai">di_lam</field>
+            <field name="so_gio_tang_ca">2</field>
+        </record>
+
+        <record id="cc_c_01" model="hr_cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_le_van_c"/>
+            <field name="ngay_cham_cong">2026-06-01</field>
+            <field name="trang_thai">nghi_khong_phep</field>
+            <field name="ghi_chu">Không báo trước</field>
+        </record>
+        <record id="cc_c_02" model="hr_cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_le_van_c"/>
+            <field name="ngay_cham_cong">2026-06-05</field>
+            <field name="trang_thai">di_lam</field>
+        </record>
+        <record id="cc_c_03" model="hr_cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_le_van_c"/>
+            <field name="ngay_cham_cong">2026-06-20</field>
+            <field name="trang_thai">di_lam</field>
+        </record>
+
+        <record id="cc_d_01" model="hr_cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_pham_thi_d"/>
+            <field name="ngay_cham_cong">2026-06-01</field>
+            <field name="trang_thai">di_lam</field>
+            <field name="so_gio_tang_ca">4</field>
+        </record>
+        <record id="cc_d_02" model="hr_cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_pham_thi_d"/>
+            <field name="ngay_cham_cong">2026-06-15</field>
+            <field name="trang_thai">di_lam</field>
+            <field name="so_gio_tang_ca">3</field>
+        </record>
+
+        <record id="cc_e_01" model="hr_cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_hoang_van_e"/>
+            <field name="ngay_cham_cong">2026-06-02</field>
+            <field name="trang_thai">di_lam</field>
+        </record>
+        <record id="cc_e_02" model="hr_cham_cong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_hoang_van_e"/>
+            <field name="ngay_cham_cong">2026-06-10</field>
+            <field name="trang_thai">di_lam</field>
+        </record>
+
+        <!-- ============ KHEN THƯỞNG / KỶ LUẬT ============ -->
+        <record id="kt_a" model="hr_khen_thuong_ky_luat">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_nguyen_van_a"/>
+            <field name="loai_quyet_dinh">khen_thuong</field>
+            <field name="hinh_thuc">tien</field>
+            <field name="ly_do">Hoàn thành xuất sắc chỉ tiêu kinh doanh Q2/2026</field>
+            <field name="so_tien">3000000</field>
+            <field name="ngay_ap_dung">2026-06-30</field>
+            <field name="nguoi_quyet_dinh_id" ref="nhan_su.nhan_vien_hoang_van_e"/>
+        </record>
+        <record id="kt_b" model="hr_khen_thuong_ky_luat">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_pham_thi_d"/>
+            <field name="loai_quyet_dinh">khen_thuong</field>
+            <field name="hinh_thuc">bang_khen</field>
+            <field name="ly_do">Triển khai dự án ERP thành công cho khách hàng</field>
+            <field name="so_tien">2000000</field>
+            <field name="ngay_ap_dung">2026-06-25</field>
+            <field name="nguoi_quyet_dinh_id" ref="nhan_su.nhan_vien_nguyen_van_a"/>
+        </record>
+        <record id="kl_c" model="hr_khen_thuong_ky_luat">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_le_van_c"/>
+            <field name="loai_quyet_dinh">ky_luat</field>
+            <field name="hinh_thuc">canh_cao</field>
+            <field name="ly_do">Nghỉ không phép ngày 01/06/2026</field>
+            <field name="so_tien">500000</field>
+            <field name="ngay_ap_dung">2026-06-05</field>
+            <field name="nguoi_quyet_dinh_id" ref="nhan_su.nhan_vien_nguyen_van_a"/>
+        </record>
+
+        <!-- ============ PHIẾU LƯƠNG (MỨC 2: tự tạo khi bấm chốt công) ============ -->
+        <!-- Demo data: 1 PL tháng 6 cho mỗi NV có chấm công, để test luồng. -->
+        <record id="pl_a_06" model="hr_phieu_luong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_nguyen_van_a"/>
+            <field name="thang">6</field>
+            <field name="nam">2026</field>
+            <field name="trang_thai">da_chot</field>
+        </record>
+        <record id="pl_b_06" model="hr_phieu_luong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_tran_thi_b"/>
+            <field name="thang">6</field>
+            <field name="nam">2026</field>
+            <field name="trang_thai">phat_hanh</field>
+        </record>
+        <record id="pl_c_06" model="hr_phieu_luong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_le_van_c"/>
+            <field name="thang">6</field>
+            <field name="nam">2026</field>
+            <field name="trang_thai">nhap</field>
+        </record>
+        <record id="pl_d_06" model="hr_phieu_luong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_pham_thi_d"/>
+            <field name="thang">6</field>
+            <field name="nam">2026</field>
+            <field name="trang_thai">phat_hanh</field>
+        </record>
+        <record id="pl_e_06" model="hr_phieu_luong">
+            <field name="nhan_vien_id" ref="nhan_su.nhan_vien_hoang_van_e"/>
+            <field name="thang">6</field>
+            <field name="nam">2026</field>
+            <field name="trang_thai">da_chot</field>
+        </record>
+
+    </data>
+</odoo>

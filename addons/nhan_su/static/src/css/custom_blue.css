@@ -1,0 +1,175 @@
+/* =========================
+   THANH NGANG PHÍA TRÊN
+========================= */
+.o_main_navbar {
+    background-color: #1976d2 !important;
+    border-bottom: 1px solid #0d47a1 !important;
+}
+
+.o_main_navbar a,
+.o_main_navbar .o_menu_brand,
+.o_main_navbar .o_nav_entry,
+.o_main_navbar .dropdown-toggle,
+.o_main_navbar .oe_topbar_name {
+    color: #ffffff !important;
+}
+
+.o_main_navbar a:hover,
+.o_main_navbar .o_nav_entry:hover,
+.o_main_navbar .dropdown-toggle:hover {
+    background-color: #1565c0 !important;
+    color: #ffffff !important;
+}
+
+
+/* =========================
+   CỘT DỌC BÊN TRÁI
+========================= */
+
+/* Sidebar trái Odoo */
+.o_web_client .o_apps_sidebar,
+.o_web_client .o_apps_sidebar_panel,
+.o_web_client .o_sidebar,
+.o_web_client .o_left_sidebar,
+.o_web_client .app-sidebar,
+.o_web_client .sidebar {
+    background-color: #1976d2 !important;
+}
+
+/* Các item trong menu trái */
+.o_web_client .o_apps_sidebar *,
+.o_web_client .o_apps_sidebar_panel *,
+.o_web_client .o_sidebar *,
+.o_web_client .o_left_sidebar *,
+.o_web_client .app-sidebar *,
+.o_web_client .sidebar * {
+    color: #ffffff !important;
+}
+
+/* Link menu trái */
+.o_web_client .o_apps_sidebar a,
+.o_web_client .o_apps_sidebar_panel a,
+.o_web_client .o_sidebar a,
+.o_web_client .o_left_sidebar a,
+.o_web_client .app-sidebar a,
+.o_web_client .sidebar a {
+    background-color: #1976d2 !important;
+    color: #ffffff !important;
+}
+
+/* Hover menu trái */
+.o_web_client .o_apps_sidebar a:hover,
+.o_web_client .o_apps_sidebar_panel a:hover,
+.o_web_client .o_sidebar a:hover,
+.o_web_client .o_left_sidebar a:hover,
+.o_web_client .app-sidebar a:hover,
+.o_web_client .sidebar a:hover {
+    background-color: #1565c0 !important;
+    color: #ffffff !important;
+}
+
+/* Menu đang được chọn */
+.o_web_client .o_apps_sidebar .active,
+.o_web_client .o_apps_sidebar_panel .active,
+.o_web_client .o_sidebar .active,
+.o_web_client .o_left_sidebar .active,
+.o_web_client .app-sidebar .active,
+.o_web_client .sidebar .active {
+    background-color: #0d47a1 !important;
+    color: #ffffff !important;
+}
+
+
+/* =========================
+   TRƯỜNG HỢP MENU TRÁI LÀ CUSTOM
+   Dùng cho giao diện giống ảnh của bạn
+========================= */
+
+body .o_web_client > div:first-child,
+body .o_web_client .o_menu_sections,
+body .o_web_client .o_app_menu,
+body .o_web_client .o_app_sidebar,
+body .o_web_client .o_menu_systray,
+body .o_web_client .o_home_menu {
+    background-color: #1976d2 !important;
+}
+
+/* Ép các khối màu đen bên trái đổi xanh */
+body div[style*="background-color: black"],
+body div[style*="background: black"],
+body div[style*="background-color:#000"],
+body div[style*="background:#000"],
+body div[style*="background-color: #000"],
+body div[style*="background: #000"] {
+    background-color: #1976d2 !important;
+}
+
+/* ÉP CỘT DỌC BÊN TRÁI SANG MÀU XANH DƯƠNG */
+.o_main_sidebar,
+.o_main_sidebar_panel,
+.o_main_sidebar_container,
+.o_main_sidebar_menu,
+.o_main_sidebar .o_main_sidebar_entry,
+.o_main_sidebar .o_main_sidebar_entry_wrap,
+.o_main_sidebar .o_main_sidebar_icon,
+.o_main_sidebar .o_main_sidebar_name {
+    background-color: #1976d2 !important;
+    color: #ffffff !important;
+}
+
+/* Các dòng menu bên trái */
+.o_main_sidebar a,
+.o_main_sidebar span,
+.o_main_sidebar div,
+.o_main_sidebar i {
+    color: #ffffff !important;
+}
+
+/* Hover menu trái */
+.o_main_sidebar a:hover,
+.o_main_sidebar .o_main_sidebar_entry:hover,
+.o_main_sidebar .o_main_sidebar_entry_wrap:hover {
+    background-color: #1565c0 !important;
+    color: #ffffff !important;
+}
+
+/* Menu đang chọn */
+.o_main_sidebar .active,
+.o_main_sidebar .o_main_sidebar_entry.active,
+.o_main_sidebar .o_main_sidebar_entry_wrap.active {
+    background-color: #0d47a1 !important;
+    color: #ffffff !important;
+}
+
+/* Ép nền đen sát mép trái đổi xanh */
+.o_web_client > .o_action_manager {
+    border-left: none !important;
+}
+
+/* Trường hợp sidebar dùng class custom của theme */
+.o_web_client .o_main_sidebar,
+.o_web_client .o_main_sidebar *,
+.o_web_client .o_menu_sidebar,
+.o_web_client .o_menu_sidebar *,
+.o_web_client .o_sidebar_menu,
+.o_web_client .o_sidebar_menu *,
+.o_web_client .o_left_menu,
+.o_web_client .o_left_menu * {
+    background-color: #1976d2 !important;
+    color: #ffffff !important;
+}
+
+/* Ép luôn khối có chiều rộng giống sidebar */
+body .o_web_client > div:first-child {
+    background-color: #1976d2 !important;
+}
+
+/* Bắt trực tiếp sidebar đen trong giao diện hiện tại */
+body > .o_web_client > div:nth-child(2),
+body > .o_web_client > div:nth-child(2) *,
+.o_web_client div[style*="background"],
+.o_web_client aside,
+.o_web_client aside * {
+    background-color: #1976d2 !important;
+    color: #ffffff !important;
+}

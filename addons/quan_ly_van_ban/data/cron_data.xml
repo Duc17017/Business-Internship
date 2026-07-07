@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Sequence: VB đến -->
+        <record id="seq_van_ban_den" model="ir.sequence">
+            <field name="name">Văn bản đến</field>
+            <field name="code">van_ban_den</field>
+            <field name="prefix">VBD/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Sequence: VB đi -->
+        <record id="seq_van_ban_di" model="ir.sequence">
+            <field name="name">Văn bản đi</field>
+            <field name="code">van_ban_di</field>
+            <field name="prefix">VBI/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Cron: Quét VB đến quá hạn, đổi state, gửi Telegram -->
+        <record id="cron_vb_den_check_overdue" model="ir.cron">
+            <field name="name">VB: Cập nhật văn bản đến quá hạn</field>
+            <field name="model_id" ref="model_van_ban_den"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_check_overdue_van_ban_den()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Server action mở AI Dashboard tổng (Mức 3) -->
+        <record id="action_open_ai_dashboard" model="ir.actions.act_url">
+            <field name="name">AI Dashboard - Tổng quan HRM</field>
+            <field name="url">/qlkh/ai/dashboard</field>
+            <field name="target">new</field>
+        </record>
+
+    </data>
+</odoo>

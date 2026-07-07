@@ -1,0 +1,57 @@
+@startuml DeTai1_BPMN
+title Đề tài 1: Quản lý Khách hàng + Công việc + HRM
+skinparam swimlaneWidth same
+
+|HR (Nhân sự)|
+start
+:Tạo nhân viên mới;
+:Gán phòng ban, chức vụ;
+:Lưu HRM\n(nhan_vien, don_vi, chuc_vu);
+
+|NV Kinh doanh|
+:Thêm khách hàng mới;
+:Chọn nhân viên phụ trách từ HRM;
+
+|Hệ thống Odoo|
+:Lưu qlkh.customer (state=new);
+:NV ghi tương tác (gọi/email/báo giá/hẹn);
+
+if (Cần tạo task theo dõi?) then (Có)
+  :**[MỨC 2 - Trigger 1]**\nTự động tạo qlkh.task;
+  :Deadline = today + 2 ngày;
+  :Cập nhật KH state = care;
+else (Không)
+endif
+
+:NV bắt đầu xử lý công việc;
+:Bấm "Bắt đầu" (state=doing);
+
+if (Hoàn thành?) then (Done)
+  :**[MỨC 2 - Trigger 2]**\nKiểm tra các task còn lại của KH;
+  if (Tất cả task done?) then (Có)
+    :KH state = contracted;
+  else (Không)
+  endif
+elseif (Quá hạn?) then (Có)
+  :**[MỨC 3 - Cron mỗi ngày]**\nstate = overdue;
+  :Gửi Telegram nhắc quá hạn;
+elseif (Hủy?) then (Có)
+  :state = cancel;
+endif
+
+:NV mở AI Dashboard;
+:Đặt câu hỏi cho AI;
+
+:Thu thập dữ liệu HRM + QLKH;
+if (Có OpenAI API key?) then (Có)
+  :Gọi OpenAI ChatGPT;
+else (Không)
+  :Rule-based trả lời;
+endif
+:Trả lời dựa trên dữ liệu thực tế;
+
+|NV Kinh doanh|
+:Đưa ra quyết định tiếp theo;
+stop
+
+@enduml

@@ -1,37 +1,36 @@
 # -*- coding: utf-8 -*-
 {
-    'name': "quan_ly_van_ban",
-
-    'summary': """
-        Short (1 phrase/line) summary of the module's purpose, used as
-        subtitle on modules listing or apps.openerp.com""",
-
+    'name': "Quản lý Văn bản",
+    'version': '1.1',
+    'category': 'Business',
+    'summary': "Quản lý văn bản đến/đi tích hợp HRM + AI tóm tắt + Telegram nhắc hạn xử lý",
     'description': """
-        Long description of module's purpose
+        Module Quản lý Văn bản: lưu trữ văn bản đến và văn bản đi, liên kết
+        với nhân viên/phòng ban từ module HRM (nhan_su).
+
+        Cấp độ triển khai:
+        - Mức 1: 3 module HRM + Văn bản đến + Văn bản đi có liên kết dữ liệu.
+        - Mức 2: Văn bản đến quá hạn -> tự động tạo công việc xử lý;
+          văn bản đi sau khi duyệt -> tự động cập nhật trạng thái gửi.
+        - Mức 3: AI tóm tắt nội dung văn bản; Telegram nhắc việc khi văn bản
+          đến sắp hết hạn xử lý.
     """,
-
-    'author': "FIT-DNU",
-    'website': "https://ttdn1501.aiotlabdnu.xyz/web",
-
-    # Categories can be used to filter modules in modules listing
-    # Check https://github.com/odoo/odoo/blob/15.0/odoo/addons/base/data/ir_module_category_data.xml
-    # for the full list
-    'category': 'Uncategorized',
-    'version': '0.1',
-
-    # any module necessary for this one to work correctly
-    'depends': ['base'],
-
-    # always loaded
+    'author': 'FIT-DNU - NhomXX',
+    'website': 'https://ttdn1501.aiotlabdnu.xyz/web',
+    'depends': ['base', 'mail', 'nhan_su', 'quan_ly_khach_hang', 'web'],
     'data': [
         'security/ir.model.access.csv',
+        'data/cron_data.xml',
+        'views/loai_van_ban.xml',
         'views/van_ban_den.xml',
         'views/van_ban_di.xml',
-        'views/loai_van_ban.xml',
         'views/menu.xml',
+        'views/ai_summary_template.xml',
     ],
-    # only loaded in demonstration mode
     'demo': [
         'demo/demo.xml',
     ],
+    'installable': True,
+    'application': True,
+    'license': 'LGPL-3',
 }

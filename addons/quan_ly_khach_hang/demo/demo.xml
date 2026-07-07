@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_qlkh_customer_demo" model="ir.actions.act_window">
+            <field name="name">Demo khách hàng</field>
+            <field name="res_model">qlkh.customer</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+<data>
+
+    <!-- SEQUENCES -->
+    <record id="seq_qlkh_customer" model="ir.sequence">
+        <field name="name">Mã khách hàng</field>
+        <field name="code">qlkh.customer</field>
+        <field name="prefix">KH-%(y)s-</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_qlkh_task" model="ir.sequence">
+        <field name="name">Mã công việc</field>
+        <field name="code">qlkh.task</field>
+        <field name="prefix">CV-%(y)s-</field>
+        <field name="padding">4</field>
+    </record>
+
+    <!-- ========== KHÁCH HÀNG ========== -->
+    <record id="action_qlkh_customer" model="ir.actions.act_window">
+        <field name="name">Khách hàng</field>
+        <field name="res_model">qlkh.customer</field>
+        <field name="view_mode">tree,form,kanban,graph</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="view_qlkh_customer_graph_state" model="ir.ui.view">
+        <field name="name">qlkh.customer.graph.state</field>
+        <field name="model">qlkh.customer</field>
+        <field name="arch" type="xml">
+            <graph string="Thống kê khách hàng theo trạng thái" type="pie">
+                <field name="state" type="row"/>
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_qlkh_customer_search" model="ir.ui.view">
+        <field name="name">qlkh.customer.search</field>
+        <field name="model">qlkh.customer</field>
+        <field name="arch" type="xml">
+            <search string="Tìm khách hàng">
+                <field name="ten_khach_hang"/>
+                <field name="ma_khach_hang"/>
+                <field name="so_dien_thoai"/>
+                <field name="email"/>
+                <filter string="Đang hợp tác" name="filter_dang"
+                    domain="[('trang_thai','=','dang_hop_tac')]"/>
+                <filter string="Tiềm năng" name="filter_tiem"
+                    domain="[('trang_thai','=','tiem_nang')]"/>
+                <group expand="0" string="Nhóm">
+                    <filter name="group_by_trang_thai" string="Trạng thái"
+                        context="{'group_by':'trang_thai'}"/>
+                    <filter name="group_by_loai" string="Loại KH"
+                        context="{'group_by':'loai_khach_hang'}"/>
+                    <filter name="group_by_nv" string="Nhân viên"
+                        context="{'group_by':'nhan_vien_phu_trach_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_qlkh_customer_tree" model="ir.ui.view">
+        <field name="name">qlkh.customer.tree</field>
+        <field name="model">qlkh.customer</field>
+        <field name="arch" type="xml">
+            <tree decoration-warning="trang_thai=='tiem_nang'"
+                  decoration-success="trang_thai=='dang_hop_tac'"
+                  decoration-muted="trang_thai=='het_hop_tac'">
+                <field name="ma_khach_hang"/>
+                <field name="ten_khach_hang"/>
+                <field name="loai_khach_hang"/>
+                <field name="so_dien_thoai"/>
+                <field name="email"/>
+                <field name="nhan_vien_phu_trach_id"/>
+                <field name="trang_thai" widget="badge"
+                    decoration-warning="trang_thai=='tiem_nang'"
+                    decoration-success="trang_thai=='dang_hop_tac'"
+                    decoration-info="trang_thai=='tam_dung'"
+                    decoration-muted="trang_thai=='het_hop_tac'"/>
+                <field name="muc_do_uu_tien"/>
+                <field name="so_cong_viec"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_qlkh_customer_form" model="ir.ui.view">
+        <field name="name">qlkh.customer.form</field>
+        <field name="model">qlkh.customer</field>
+        <field name="arch" type="xml">
+            <form string="Khách hàng">
+                <sheet>
+                    <group>
+                        <group string="Thông tin khách hàng">
+                            <field name="ma_khach_hang"/>
+                            <field name="ten_khach_hang"/>
+                            <field name="company_name"/>
+                        </group>
+
+                        <group string="Thông tin liên hệ">
+                            <field name="so_dien_thoai"/>
+                            <field name="email"/>
+                            <field name="dia_chi"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Quản lý khách hàng">
+                            <field name="nhan_vien_phu_trach_id"/>
+                            <field name="trang_thai"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Lịch sử tương tác">
+                            <field name="interaction_ids">
+                                <tree editable="bottom">
+                                    <field name="ngay_tuong_tac"/>
+                                    <field name="loai_tuong_tac"/>
+                                    <field name="nhan_vien_id"/>
+                                    <field name="noi_dung"/>
+                                    <field name="phan_hoi"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Công việc">
+                            <field name="task_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="employee_id"/>
+                                    <field name="deadline"/>
+                                    <field name="priority"/>
+                                    <field name="state"/>
+                                    <field name="noi_dung"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Ghi chú">
+                            <field name="ghi_chu"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========== CÔNG VIỆC ========== -->
+    <record id="action_qlkh_task" model="ir.actions.act_window">
+        <field name="name">Công việc</field>
+        <field name="res_model">qlkh.task</field>
+        <field name="view_mode">tree,form,kanban,calendar,graph</field>
+    </record>
+
+    <record id="view_qlkh_task_graph_state" model="ir.ui.view">
+        <field name="name">qlkh.task.graph.state</field>
+        <field name="model">qlkh.task</field>
+        <field name="arch" type="xml">
+            <graph string="Thống kê công việc theo trạng thái" type="pie">
+                <field name="state" type="row"/>
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_qlkh_task_graph_employee" model="ir.ui.view">
+        <field name="name">qlkh.task.graph.employee</field>
+        <field name="model">qlkh.task</field>
+        <field name="arch" type="xml">
+            <graph string="Thống kê công việc theo nhân viên" type="bar">
+                <field name="employee_id" type="row"/>
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_qlkh_task_search" model="ir.ui.view">
+        <field name="name">qlkh.task.search</field>
+        <field name="model">qlkh.task</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm công việc">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="employee_id"/>
+                <field name="loai_cong_viec"/>
+                <field name="state"/>
+                <field name="priority"/>
+
+                <filter string="Công việc mới" name="task_new"
+                        domain="[('state','=','new')]"/>
+
+                <filter string="Đang xử lý" name="task_doing"
+                        domain="[('state','=','doing')]"/>
+
+                <filter string="Chờ phản hồi" name="task_waiting"
+                        domain="[('state','=','waiting')]"/>
+
+                <filter string="Hoàn thành" name="task_done"
+                        domain="[('state','=','done')]"/>
+
+                <filter string="Quá hạn" name="task_overdue"
+                        domain="[('is_overdue','=',True)]"/>
+
+                <filter string="Ưu tiên cao" name="task_high"
+                        domain="[('priority','in',['high','urgent'])]"/>
+
+                <group expand="0" string="Nhóm theo">
+                    <filter string="Khách hàng" name="group_customer"
+                            context="{'group_by':'customer_id'}"/>
+                    <filter string="Nhân viên" name="group_employee"
+                            context="{'group_by':'employee_id'}"/>
+                    <filter string="Trạng thái" name="group_state"
+                            context="{'group_by':'state'}"/>
+                    <filter string="Loại công việc" name="group_type"
+                            context="{'group_by':'loai_cong_viec'}"/>
+                    <filter string="Mức độ ưu tiên" name="group_priority"
+                            context="{'group_by':'priority'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_qlkh_task_tree" model="ir.ui.view">
+        <field name="name">qlkh.task.tree</field>
+        <field name="model">qlkh.task</field>
+        <field name="arch" type="xml">
+            <tree string="Công việc"
+                  decoration-danger="is_overdue == True"
+                  decoration-success="state == 'done'"
+                  decoration-warning="priority == 'urgent'">
+                <field name="ma_cong_viec"/>
+                <field name="name"/>
+                <field name="loai_cong_viec"/>
+                <field name="customer_id"/>
+                <field name="employee_id"/>
+                <field name="deadline"/>
+                <field name="priority"/>
+                <field name="state"/>
+                <field name="ty_le_hoan_thanh"/>
+                <field name="is_overdue"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_qlkh_task_form" model="ir.ui.view">
+        <field name="name">qlkh.task.form</field>
+        <field name="model">qlkh.task</field>
+        <field name="arch" type="xml">
+            <form string="Công việc">
+                <header>
+                    <button name="action_start" string="Bắt đầu xử lý" type="object" class="btn-primary"/>
+                    <button name="action_waiting" string="Chờ phản hồi" type="object"/>
+                    <button name="action_done" string="Hoàn thành" type="object" class="btn-success"/>
+                    <button name="action_cancel" string="Hủy" type="object" class="btn-danger"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="new,assigned,doing,waiting,done"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group string="Thông tin công việc">
+                            <field name="ma_cong_viec"/>
+                            <field name="name"/>
+                            <field name="loai_cong_viec"/>
+                            <field name="customer_id"/>
+                            <field name="contract_id"/>
+                            <field name="opportunity_id"/>
+                        </group>
+
+                        <group string="Phân công">
+                            <field name="nguoi_giao_id"/>
+                            <field name="employee_id"/>
+                            <field name="priority"/>
+                            <field name="ty_le_hoan_thanh"/>
+                            <field name="is_overdue" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Thời gian">
+                            <field name="ngay_bat_dau"/>
+                            <field name="deadline"/>
+                            <field name="ngay_hoan_thanh"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Nội dung công việc">
+                            <field name="noi_dung"/>
+                        </page>
+
+                        <page string="Kết quả xử lý">
+                            <field name="ket_qua"/>
+                        </page>
+
+                        <page string="Lịch sử xử lý">
+                            <field name="history_ids">
+                                <tree editable="bottom">
+                                    <field name="ngay_cap_nhat"/>
+                                    <field name="employee_id"/>
+                                    <field name="state"/>
+                                    <field name="noi_dung"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Tài liệu">
+                            <field name="document_ids">
+                                <tree editable="bottom">
+                                    <field name="ten_tai_lieu"/>
+                                    <field name="loai_tai_lieu"/>
+                                    <field name="employee_id"/>
+                                    <field name="ngay_tai_len"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Ghi chú">
+                            <field name="ghi_chu"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Calendar view cho Task -->
+    <record id="view_qlkh_task_calendar" model="ir.ui.view">
+        <field name="name">qlkh.task.calendar</field>
+        <field name="model">qlkh.task</field>
+        <field name="arch" type="xml">
+            <calendar date_start="ngay_bat_dau" date_stop="deadline"
+                color="employee_id" mode="month">
+                <field name="name"/>
+                <field name="customer_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- ========== TƯƠNG TÁC ========== -->
+    <record id="action_qlkh_interaction" model="ir.actions.act_window">
+        <field name="name">Tương tác khách hàng</field>
+        <field name="res_model">qlkh.interaction</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="view_qlkh_interaction_tree" model="ir.ui.view">
+        <field name="name">qlkh.interaction.tree</field>
+        <field name="model">qlkh.interaction</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="ngay_tuong_tac"/>
+                <field name="customer_id"/>
+                <field name="loai_tuong_tac"/>
+                <field name="noi_dung"/>
+                <field name="nhan_vien_id"/>
+                <field name="ket_qua" widget="badge"
+                    decoration-success="ket_qua=='tich_cuc'"
+                    decoration-warning="ket_qua=='binh_thuong'"
+                    decoration-danger="ket_qua=='tieu_cuc'"/>
+                <field name="thoi_gian_hen"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_qlkh_interaction_form" model="ir.ui.view">
+        <field name="name">qlkh.interaction.form</field>
+        <field name="model">qlkh.interaction</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Thông tin">
+                            <field name="customer_id"/>
+                            <field name="loai_tuong_tac"/>
+                            <field name="ngay_tuong_tac"/>
+                            <field name="nhan_vien_id"/>
+                        </group>
+                        <group string="Kết quả">
+                            <field name="ket_qua"/>
+                            <field name="thoi_gian_hen"/>
+                            <field name="nguoi_tham_gia"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="noi_dung" placeholder="Nội dung tương tác..."/>
+                        <field name="hanh_dong_tiep_theo"
+                            placeholder="Hành động tiếp theo cần làm..."/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========== MENU ========== -->
+    <menuitem id="menu_qlkh_root" name="Quản lý Khách hàng" sequence="50"/>
+    <menuitem id="menu_qlkh_customer" name="Khách hàng"
+        parent="menu_qlkh_root" sequence="1"
+        action="action_qlkh_customer"/>
+    <menuitem id="menu_qlkh_task" name="Công việc"
+        parent="menu_qlkh_root" sequence="2"
+        action="action_qlkh_task"/>
+    <menuitem id="menu_qlkh_interaction" name="Tương tác khách hàng"
+        parent="menu_qlkh_root" sequence="3"
+        action="action_qlkh_interaction"/>
+
+</data>
+</odoo>

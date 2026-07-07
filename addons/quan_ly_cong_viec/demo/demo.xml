@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_cong_viec_demo" model="ir.actions.act_window">
+            <field name="name">Demo công việc</field>
+            <field name="res_model">cong_viec.task</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

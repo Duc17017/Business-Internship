@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ============ LOẠI VĂN BẢN ============ -->
+        <record id="loai_vb_chi_thi" model="loai_van_ban">
+            <field name="ma_loai_van_ban">CT</field>
+            <field name="ten_loai_van_ban">Chỉ thị</field>
+            <field name="mo_ta">Văn bản chỉ đạo, điều hành của cấp trên</field>
+        </record>
+        <record id="loai_vb_nghi_quyet" model="loai_van_ban">
+            <field name="ma_loai_van_ban">NQ</field>
+            <field name="ten_loai_van_ban">Nghị quyết</field>
+            <field name="mo_ta">Văn bản nghị quyết hội nghị</field>
+        </record>
+        <record id="loai_vb_bao_cao" model="loai_van_ban">
+            <field name="ma_loai_van_ban">BC</field>
+            <field name="ten_loai_van_ban">Báo cáo</field>
+            <field name="mo_ta">Báo cáo định kỳ hoặc đột xuất</field>
+        </record>
+        <record id="loai_vb_to_trinh" model="loai_van_ban">
+            <field name="ma_loai_van_ban">TT</field>
+            <field name="ten_loai_van_ban">Tờ trình</field>
+            <field name="mo_ta">Tờ trình xin phê duyệt</field>
+        </record>
+        <record id="loai_vb_hop_dong" model="loai_van_ban">
+            <field name="ma_loai_van_ban">HD</field>
+            <field name="ten_loai_van_ban">Hợp đồng</field>
+            <field name="mo_ta">Hợp đồng kinh tế, dịch vụ</field>
+        </record>
+
+        <!-- ============ VĂN BẢN ĐẾN ============ -->
+        <record id="vbd_001" model="van_ban_den">
+            <field name="ten_van_ban">Chỉ thị về tăng cường công tác phòng chống dịch</field>
+            <field name="so_hieu_van_ban">123/CT-BYT</field>
+            <field name="noi_gui_den">Bộ Y tế</field>
+            <field name="ngay_phat_hanh">2026-06-20</field>
+            <field name="ngay_den">2026-06-22</field>
+            <field name="ngay_het_han_xu_ly">2026-07-05</field>
+            <field name="do_mat">thuong</field>
+            <field name="trang_thai">dang_xu_ly</field>
+            <field name="don_vi_nhan_id" ref="nhan_su.don_vi_nhan_su"/>
+            <field name="nguoi_giao_viec_id" ref="nhan_su.nhan_vien_hoang_van_e"/>
+            <field name="nhan_vien_xu_ly_id" ref="nhan_su.nhan_vien_vo_thi_f"/>
+            <field name="loai_van_ban_id" ref="loai_vb_chi_thi"/>
+            <field name="noi_dung">Thực hiện nghiêm túc các biện pháp phòng chống dịch theo chỉ đạo của Chính phủ. Báo cáo kết quả trước ngày 15/07/2026. Các đơn vị liên quan chuẩn bị kế hoạch và phân công nhiệm vụ cụ thể.</field>
+        </record>
+
+        <record id="vbd_002" model="van_ban_den">
+            <field name="ten_van_ban">Báo cáo tổng kết quý 2/2026</field>
+            <field name="so_hieu_van_ban">245/BC-TC</field>
+            <field name="noi_gui_den">Tổng cục Thuế</field>
+            <field name="ngay_phat_hanh">2026-06-25</field>
+            <field name="ngay_den">2026-06-27</field>
+            <field name="ngay_het_han_xu_ly">2026-07-20</field>
+            <field name="do_mat">thuong</field>
+            <field name="trang_thai">cho_xu_ly</field>
+            <field name="don_vi_nhan_id" ref="nhan_su.don_vi_ke_toan"/>
+            <field name="nhan_vien_xu_ly_id" ref="nhan_su.nhan_vien_vo_thi_f"/>
+            <field name="loai_van_ban_id" ref="loai_vb_bao_cao"/>
+            <field name="noi_dung">Yêu cầu đơn vị nộp báo cáo tổng kết hoạt động sản xuất kinh doanh quý 2 năm 2026. Hạn nộp: 20/07/2026.</field>
+        </record>
+
+        <record id="vbd_003" model="van_ban_den">
+            <field name="ten_van_ban">Tờ trình phê duyệt dự án ERP</field>
+            <field name="so_hieu_van_ban">TT-2026-007</field>
+            <field name="noi_gui_den">Phòng Kinh doanh</field>
+            <field name="ngay_phat_hanh">2026-06-15</field>
+            <field name="ngay_den">2026-06-16</field>
+            <field name="ngay_het_han_xu_ly">2026-06-30</field>
+            <field name="do_mat">thuong</field>
+            <field name="trang_thai">qua_han</field>
+            <field name="don_vi_nhan_id" ref="nhan_su.don_vi_ky_thuat"/>
+            <field name="nguoi_giao_viec_id" ref="nhan_su.nhan_vien_nguyen_van_a"/>
+            <field name="nhan_vien_xu_ly_id" ref="nhan_su.nhan_vien_pham_thi_d"/>
+            <field name="loai_van_ban_id" ref="loai_vb_to_trinh"/>
+            <field name="noi_dung">Đề xuất phê duyệt triển khai dự án ERP tổng thể cho công ty, tổng mức đầu tư 1.5 tỷ VNĐ, thời gian 6 tháng.</field>
+        </record>
+
+        <record id="vbd_004" model="van_ban_den">
+            <field name="ten_van_ban">Hợp đồng cung cấp thiết bị IT</field>
+            <field name="so_hieu_van_ban">HD-2026-021</field>
+            <field name="noi_gui_den">Công ty TNHH Thiết bị ABC</field>
+            <field name="ngay_phat_hanh">2026-07-01</field>
+            <field name="ngay_den">2026-07-02</field>
+            <field name="ngay_het_han_xu_ly">2026-07-10</field>
+            <field name="do_mat">thuong</field>
+            <field name="trang_thai">cho_xu_ly</field>
+            <field name="don_vi_nhan_id" ref="nhan_su.don_vi_ky_thuat"/>
+            <field name="nhan_vien_xu_ly_id" ref="nhan_su.nhan_vien_pham_thi_d"/>
+            <field name="loai_van_ban_id" ref="loai_vb_hop_dong"/>
+            <field name="noi_dung">Hợp đồng cung cấp 50 bộ máy tính và thiết bị mạng cho công ty. Giá trị 850 triệu VNĐ.</field>
+        </record>
+
+        <record id="vbd_005" model="van_ban_den">
+            <field name="ten_van_ban">Nghị quyết hội nghị sơ kết 6 tháng</field>
+            <field name="so_hieu_van_ban">08/NQ-HĐQT</field>
+            <field name="noi_gui_den">Hội đồng quản trị</field>
+            <field name="ngay_phat_hanh">2026-07-01</field>
+            <field name="ngay_den">2026-07-03</field>
+            <field name="ngay_het_han_xu_ly">2026-07-15</field>
+            <field name="do_mat">mat</field>
+            <field name="trang_thai">dang_xu_ly</field>
+            <field name="don_vi_nhan_id" ref="nhan_su.don_vi_kinh_doanh"/>
+            <field name="nguoi_giao_viec_id" ref="nhan_su.nhan_vien_hoang_van_e"/>
+            <field name="nhan_vien_xu_ly_id" ref="nhan_su.nhan_vien_nguyen_van_a"/>
+            <field name="loai_van_ban_id" ref="loai_vb_nghi_quyet"/>
+            <field name="noi_dung">Nghị quyết thông qua kế hoạch kinh doanh 6 tháng cuối năm 2026, mục tiêu tăng trưởng 25%.</field>
+        </record>
+
+        <record id="vbd_006" model="van_ban_den">
+            <field name="ten_van_ban">Công văn đôn đốc nộp báo cáo</field>
+            <field name="so_hieu_van_ban">CV-2026-119</field>
+            <field name="noi_gui_den">Sở KH&amp;ĐT</field>
+            <field name="ngay_phat_hanh">2026-06-28</field>
+            <field name="ngay_den">2026-06-29</field>
+            <field name="ngay_het_han_xu_ly">2026-07-08</field>
+            <field name="do_mat">thuong</field>
+            <field name="trang_thai">da_xu_ly</field>
+            <field name="don_vi_nhan_id" ref="nhan_su.don_vi_ke_toan"/>
+            <field name="nhan_vien_xu_ly_id" ref="nhan_su.nhan_vien_vo_thi_f"/>
+            <field name="loai_van_ban_id" ref="loai_vb_bao_cao"/>
+            <field name="noi_dung">Đôn đốc nộp báo cáo tình hình thực hiện kế hoạch đầu tư công. Hạn chót 08/07/2026.</field>
+        </record>
+
+        <!-- ============ VĂN BẢN ĐI ============ -->
+        <record id="vbi_001" model="van_ban_di">
+            <field name="ten_van_ban">Thư mời hợp tác kinh doanh</field>
+            <field name="so_hieu_van_ban">01/CV-CTY</field>
+            <field name="noi_nhan">Công ty CP Công nghệ XYZ</field>
+            <field name="ngay_di">2026-06-20</field>
+            <field name="do_mat">thuong</field>
+            <field name="trang_thai">da_gui</field>
+            <field name="don_vi_soan_thao_id" ref="nhan_su.don_vi_kinh_doanh"/>
+            <field name="nguoi_soan_thao_id" ref="nhan_su.nhan_vien_tran_thi_b"/>
+            <field name="nguoi_ky_id" ref="nhan_su.nhan_vien_nguyen_van_a"/>
+            <field name="loai_van_ban_id" ref="loai_vb_to_trinh"/>
+            <field name="noi_dung">Đề nghị hợp tác triển khai dự án chuyển đổi số tổng thể. Kính mời quý công ty tham gia đấu thầu.</field>
+        </record>
+
+        <record id="vbi_002" model="van_ban_di">
+            <field name="ten_van_ban">Báo cáo tháng 6 gửi cơ quan thuế</field>
+            <field name="so_hieu_van_ban">BC-T06/2026</field>
+            <field name="noi_nhan">Chi cục thuế Quận 1</field>
+            <field name="ngay_di">2026-07-05</field>
+            <field name="do_mat">thuong</field>
+            <field name="trang_thai">da_duyet</field>
+            <field name="don_vi_soan_thao_id" ref="nhan_su.don_vi_ke_toan"/>
+            <field name="nguoi_soan_thao_id" ref="nhan_su.nhan_vien_vo_thi_f"/>
+            <field name="nguoi_ky_id" ref="nhan_su.nhan_vien_nguyen_van_a"/>
+            <field name="loai_van_ban_id" ref="loai_vb_bao_cao"/>
+            <field name="noi_dung">Báo cáo thuế tháng 6/2026 của công ty, đã nộp qua hệ thống thuế điện tử.</field>
+        </record>
+
+        <record id="vbi_003" model="van_ban_di">
+            <field name="ten_van_ban">Tờ trình tăng lương Q3/2026</field>
+            <field name="so_hieu_van_ban">TT-TL-2026-003</field>
+            <field name="noi_nhan">Ban Giám đốc</field>
+            <field name="ngay_di">2026-07-02</field>
+            <field name="do_mat">mat</field>
+            <field name="trang_thai">cho_duyet</field>
+            <field name="don_vi_soan_thao_id" ref="nhan_su.don_vi_nhan_su"/>
+            <field name="nguoi_soan_thao_id" ref="nhan_su.nhan_vien_hoang_van_e"/>
+            <field name="loai_van_ban_id" ref="loai_vb_to_trinh"/>
+            <field name="noi_dung">Tờ trình đề xuất tăng lương 8% cho toàn bộ nhân viên có thâm niên trên 1 năm áp dụng từ Q3/2026.</field>
+        </record>
+
+        <record id="vbi_004" model="van_ban_di">
+            <field name="ten_van_ban">Hợp đồng mua bán phần mềm</field>
+            <field name="so_hieu_van_ban">HDMB-PM-2026-005</field>
+            <field name="noi_nhan">Công ty TNHH Phần mềm Minh Anh</field>
+            <field name="ngay_di">2026-07-04</field>
+            <field name="do_mat">thuong</field>
+            <field name="trang_thai">nhap</field>
+            <field name="don_vi_soan_thao_id" ref="nhan_su.don_vi_ky_thuat"/>
+            <field name="nguoi_soan_thao_id" ref="nhan_su.nhan_vien_pham_thi_d"/>
+            <field name="loai_van_ban_id" ref="loai_vb_hop_dong"/>
+            <field name="noi_dung">Hợp đồng mua bản quyền phần mềm quản lý kho hàng. Giá trị 250 triệu VNĐ, thời hạn 2 năm.</field>
+        </record>
+
+    </data>
+</odoo>

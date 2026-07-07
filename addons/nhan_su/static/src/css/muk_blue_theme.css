@@ -1,0 +1,77 @@
+/* =========================
+   ĐỔI MÀU MUK BACKEND THEME SANG XANH DƯƠNG
+   (Class MuK lấy từ muk_web_theme/static/src/webclient/appsbar/appsbar.xml)
+========================= */
+
+/* Thanh ngang trên */
+.o_main_navbar,
+.mk_main_navbar {
+    background-color: #1976d2 !important;
+    border-bottom: 1px solid #0d47a1 !important;
+}
+
+/* Chữ trên thanh ngang */
+.o_main_navbar *,
+.mk_main_navbar * {
+    color: #ffffff !important;
+}
+
+/* ===== AppsBar (cột dọc bên trái của MuK - nền đen gốc = #000000) ===== */
+.mk_apps_sidebar_panel,
+.mk_apps_sidebar,
+.mk_apps_sidebar_menu {
+    background-color: #1976d2 !important;
+}
+
+/* Toàn bộ text/icon trong apps bar */
+.mk_apps_sidebar_panel *,
+.mk_apps_sidebar *,
+.mk_apps_sidebar_menu * {
+    color: #ffffff !important;
+}
+
+/* Icon app (đặt riêng để đảm bảo) */
+.mk_apps_sidebar_icon,
+.mk_apps_sidebar_name {
+    background-color: transparent !important;
+    color: #ffffff !important;
+}
+
+/* Link item trong apps bar */
+.mk_apps_sidebar_menu .nav-item a,
+.mk_apps_sidebar_menu .nav-link {
+    background-color: #1976d2 !important;
+    color: #ffffff !important;
+}
+
+/* Hover item */
+.mk_apps_sidebar_menu .nav-item a:hover,
+.mk_apps_sidebar_menu .nav-link:hover,
+.mk_apps_sidebar_menu .nav-item:hover {
+    background-color: #1565c0 !important;
+    color: #ffffff !important;
+}
+
+/* Item đang active */
+.mk_apps_sidebar_menu .nav-item.active,
+.mk_apps_sidebar_menu .nav-link.active,
+.mk_apps_sidebar_menu .nav-item.o_active {
+    background-color: #0d47a1 !important;
+    color: #ffffff !important;
+}
+
+/* ===== Nút Tạo (Create) ===== */
+.o_list_button_add,
+.btn-primary,
+.o_form_button_save {
+    background-color: #1976d2 !important;
+    border-color: #1976d2 !important;
+    color: #ffffff !important;
+}
+
+.o_list_button_add:hover,
+.btn-primary:hover,
+.o_form_button_save:hover {
+    background-color: #0d47a1 !important;
+    border-color: #0d47a1 !important;
+}

@@ -1,0 +1,64 @@
+# S¡ Ó BPMN/Swimlane - Á tài 1
+
+**Nhóm:** NhomXX
+**Á tài:** Qu£n lý Khách hàng + Qu£n lý Công viÇc + HRM
+**HÇ thÑng:** Odoo 15
+
+## Måc ích
+
+Mô t£ luÓng nghiÇp vå end-to-end të khi HR t¡o nhân viên ’ NV Kinh doanh t¡o khách hàng ’ ghi t°¡ng tác ’ tñ Ùng t¡o công viÇc ’ xí lý ’ c­p nh­t tr¡ng thái KH ’ AI h× trã ra quy¿t Ënh.
+
+## Actors (Vai trò)
+
+- **HR (Nhân sñ)**: t¡o hÓ s¡ nhân viên, phòng ban, chéc vå
+- **NV Kinh doanh**: thêm khách hàng, ghi t°¡ng tác, xí lý công viÇc
+- **HÇ thÑng Odoo**: tñ Ùng hóa Méc 2 + Méc 3 (cron, AI, Telegram)
+- **Khách hàng**: bên nh­n t°¡ng tác
+
+## Các b°Ûc chính (12 b°Ûc)
+
+1. HR t¡o nhân viên mÛi trong module `nhan_su` (gán phòng ban, chéc vå, tr¡ng thái làm viÇc).
+2. NV Kinh doanh t¡o khách hàng mÛi trong `qlkh.customer` và chÍn NV phå trách të HRM.
+3. HÇ thÑng l°u KH vÛi state=`new`.
+4. NV ghi nh­n t°¡ng tác vÛi KH trong `qlkh.interaction` (gÍi/email/báo giá/lËch h¹n).
+5. **[MèC 2 - Trigger 1]**: N¿u t°¡ng tác °ãc ánh d¥u "C§n theo dõi", hÇ thÑng tñ Ùng t¡o `qlkh.task` vÛi deadline = today + 2 ngày và chuyÃn KH sang state=`care`.
+6. NV b¯t §u xí lý task (b¥m "B¯t §u" ’ state=`doing`).
+7. **[MèC 3 - Cron]**: M×i ngày, hÇ thÑng quét task có `deadline < today` và state  (new, doing), c­p nh­t state=`overdue` và gíi tin nh¯n Telegram nh¯c viÇc.
+8. NV hoàn thành task (b¥m "Hoàn thành" ’ state=`done`).
+9. **[MèC 2 - Trigger 2]**: N¿u t¥t c£ task cça KH Áu ß tr¡ng thái done, hÇ thÑng tñ Ùng c­p nh­t KH sang state=`contracted`.
+10. **[MèC 3 - AI]**: NV mß AI Dashboard và ·t câu hÏi: "Có bao nhiêu task quá h¡n?", "Tóm t¯t hÇ thÑng"...
+11. AI service thu th­p dï liÇu të HRM + QLKH. N¿u c¥u hình `qlkh.openai_api_key` thì gÍi OpenAI; n¿u không thì dùng rule-based tr£ lÝi dña trên dï liÇu thñc t¿ trong DB.
+12. NV ra quy¿t Ënh ti¿p theo dña trên câu tr£ lÝi cça AI.
+
+## Trigger tñ Ùng hóa (Méc 2)
+
+| Trigger | iÁu kiÇn | Hành Ùng |
+|---|---|---|
+| T¡o t°¡ng tác KH | `need_follow_up=True` | Tñ t¡o task, deadline +2 ngày, KH ’ `care` |
+| T¡o task mÛi | KH state=`new` | KH ’ `care` |
+| Task state=done | T¥t c£ task cça KH done | KH ’ `contracted` |
+| Cron h±ng ngày | `deadline < today AND state  (new,doing)` | state=`overdue`, gíi Telegram |
+| Cron h±ng ngày | `deadline  (today+1, today+2) AND state  (new,doing)` | Gíi Telegram nh¯c tr°Ûc |
+
+## Tích hãp AI / External API (Méc 3)
+
+| Tích hãp | Endpoint/Trigger | Input | Output |
+|---|---|---|---|
+| AI service | `GET /qlkh/ai/summary` | (không) | JSON tÕng quan hÇ thÑng |
+| AI service | `POST /qlkh/ai/ask` | Câu hÏi ti¿ng ViÇt | Câu tr£ lÝi dña trên DB |
+| AI service | `GET /qlkh/ai/dashboard` | (không) | Trang HTML dashboard |
+| Telegram Bot | `POST /qlkh/telegram/test` | chat_id, text | Tr¡ng thái gíi |
+| Telegram API | Cron h±ng ngày | task overdue/s¯p deadline | Tin nh¯n Telegram tÛi NV |
+| OpenAI (tùy chÍn) | `qlkh.openai_api_key` ICP | Câu hÏi + context DB | Câu tr£ lÝi LLM |
+
+## Các module tham gia
+
+- **HRM** (`nhan_su`): l°u thông tin nhân viên, phòng ban, chéc vå - dï liÇu gÑc.
+- **Qu£n lý khách hàng** (`qlkh.customer`): l°u thông tin khách hàng, t°¡ng tác, lËch sí.
+- **Qu£n lý công viÇc** (`qlkh.task`): l°u task g¯n vÛi khách hàng + nhân viên phå trách.
+
+## iÃm tích hãp dï liÇu
+
+- Dï liÇu nào l¥y të HRM: nhân viên phå trách (employee_id) trong customer, task, interaction.
+- Dï liÇu nào t¡o ß module nghiÇp vå: thông tin khách hàng, t°¡ng tác, công viÇc.
+- Dï liÇu nào Óng bÙ sang module còn l¡i: të interaction ’ task (Méc 2), të task done ’ KH state contracted (Méc 2), të cron ’ Telegram (Méc 3), të DB ’ AI summary (Méc 3).
